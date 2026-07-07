@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ aggregate_namespace }}\{{ aggregate }};
+use {{ aggregate_namespace }}\{{ id_class }};
+use {{ interface_fqcn }};
+
+final class {{ class }} implements {{ interface }}
+{
+    public function save({{ aggregate }} $aggregate): void
+    {
+        // TODO: traduzir o agregado para o {{ model }} e persistir (ex.: updateOrCreate).
+    }
+
+    public function findById({{ id_class }} $id): ?{{ aggregate }}
+    {
+        // TODO: buscar o {{ model }} por id e reconstituir o agregado.
+        return null;
+    }
+
+    public function nextIdentity(): {{ id_class }}
+    {
+        return {{ id_class }}::generate();
+    }
+}

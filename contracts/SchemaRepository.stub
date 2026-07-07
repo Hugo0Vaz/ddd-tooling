@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ kernel_namespace }}\Infrastructure\Contracts;
+
+use RuntimeException;
+
+/**
+ * Acesso aos schemas de contrato de integração (a fonte da verdade em
+ * `contracts/schemas/`). O diretório é injetável para facilitar os testes.
+ */
+final class SchemaRepository
+{
+    public function __construct(private readonly string $directory) {}
+
+    public function path(string $type, int $version): string
+    {
+        return rtrim($this->directory, '/').'/'.$type.'.v'.$version.'.json';
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function load(string $type, int $version): array
+    {
+        $path = $this->path($type, $version);
+
+        if (! is_file($path)) {
+            throw new RuntimeException("Schema não encontrado: {$type} v{$version} ({$path}).");
+        }
+
+        return $this->decode($path);
+    }
+
+    /**
+     * @return array<string, array<string, mixed>> nome do arquivo => schema
+     */
+    public function all(): array
+    {
+        $schemas = [];
+
+        foreach (glob(rtrim($this->directory, '/').'/*.json') ?: [] as $file) {
+            $schemas[basename($file)] = $this->decode($file);
+        }
+
+        return $schemas;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function decode(string $path): array
+    {
+        return (array) json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+    }
+}

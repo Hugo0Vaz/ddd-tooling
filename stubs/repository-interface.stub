@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ aggregate_namespace }}\{{ aggregate }};
+use {{ aggregate_namespace }}\{{ id_class }};
+
+interface {{ class }}
+{
+    public function save({{ aggregate }} $aggregate): void;
+
+    public function findById({{ id_class }} $id): ?{{ aggregate }};
+
+    public function nextIdentity(): {{ id_class }};
+}

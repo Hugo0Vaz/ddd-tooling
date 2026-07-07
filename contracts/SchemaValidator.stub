@@ -1,0 +1,93 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ kernel_namespace }}\Infrastructure\Contracts;
+
+/**
+ * Valida um payload contra o schema de um contrato.
+ *
+ * Validador leve para o formato `{payload: {campo: {type, format}}, required: []}`:
+ * checa campos obrigatórios, tipos e o formato `uuid`. Retorna a lista de erros
+ * (vazia = válido).
+ */
+final class SchemaValidator
+{
+    public function __construct(private readonly SchemaRepository $schemas) {}
+
+    /**
+     * @param  array<string, mixed>  $payload
+     * @return list<string> erros (vazio = válido)
+     */
+    public function validate(string $type, int $version, array $payload): array
+    {
+        return $this->validateAgainst($this->schemas->load($type, $version), $payload);
+    }
+
+    /**
+     * @param  array<string, mixed>  $schema
+     * @param  array<string, mixed>  $payload
+     * @return list<string>
+     */
+    public function validateAgainst(array $schema, array $payload): array
+    {
+        $fields = (array) ($schema['payload'] ?? []);
+        $required = (array) ($schema['required'] ?? []);
+        $errors = [];
+
+        foreach ($required as $name) {
+            if (! array_key_exists($name, $payload)) {
+                $errors[] = "campo obrigatório ausente: {$name}";
+            }
+        }
+
+        foreach ($payload as $name => $value) {
+            if (! isset($fields[$name])) {
+                $errors[] = "campo não declarado no schema: {$name}";
+
+                continue;
+            }
+
+            if ($error = $this->checkField($name, (array) $fields[$name], $value)) {
+                $errors[] = $error;
+            }
+        }
+
+        return $errors;
+    }
+
+    /**
+     * @param  array<string, mixed>  $spec
+     */
+    private function checkField(string $name, array $spec, mixed $value): ?string
+    {
+        $type = (string) ($spec['type'] ?? 'string');
+
+        if (! $this->matchesType($type, $value)) {
+            return "campo {$name}: esperado {$type}";
+        }
+
+        if (($spec['format'] ?? null) === 'uuid' && is_string($value) && ! $this->isUuid($value)) {
+            return "campo {$name}: formato uuid inválido";
+        }
+
+        return null;
+    }
+
+    private function matchesType(string $type, mixed $value): bool
+    {
+        return match ($type) {
+            'string' => is_string($value),
+            'integer' => is_int($value),
+            'number' => is_int($value) || is_float($value),
+            'boolean' => is_bool($value),
+            'array', 'object' => is_array($value),
+            default => true,
+        };
+    }
+
+    private function isUuid(string $value): bool
+    {
+        return preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $value) === 1;
+    }
+}

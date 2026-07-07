@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ kernel_namespace }}\Domain\DomainEvent;
+use {{ kernel_namespace }}\Integration\Envelope;
+use {{ kernel_namespace }}\Integration\IntegrationMapper;
+use {{ kernel_namespace }}\Integration\IntegrationMessage;
+
+final class {{ class }} implements IntegrationMapper
+{
+    public static function listensTo(): string
+    {
+        // TODO: retorne o FQCN do domain event de origem (ex.: OrderWasPlaced::class).
+        return DomainEvent::class;
+    }
+
+    public function map(DomainEvent $event): IntegrationMessage
+    {
+        return Envelope::of('{{ type }}', {{ version }}, [
+            // TODO: monte o payload conforme contracts/schemas/{{ type }}.v{{ version }}.json
+        ]);
+    }
+}

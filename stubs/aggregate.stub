@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ kernel_namespace }}\Domain\RecordsDomainEvents;
+
+final class {{ class }}
+{
+    use RecordsDomainEvents;
+
+    private function __construct(
+        public readonly {{ id_class }} $id,
+    ) {}
+
+    /**
+     * Factory: cria uma nova instância já consistente.
+     *
+     * TODO: receber os dados necessários e validar as invariantes do agregado.
+     */
+    public static function create({{ id_class }} $id): self
+    {
+        $aggregate = new self($id);
+
+        // TODO: registrar o evento de domínio correspondente.
+        // $aggregate->recordThat(new {{ class }}WasCreated($id->value));
+
+        return $aggregate;
+    }
+
+    /**
+     * Reconstrução a partir da persistência (sem disparar eventos de domínio).
+     */
+    public static function reconstitute({{ id_class }} $id): self
+    {
+        return new self($id);
+    }
+}

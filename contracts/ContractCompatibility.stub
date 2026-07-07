@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ kernel_namespace }}\Infrastructure\Contracts;
+
+/**
+ * Regra de compatibilidade aditiva entre duas versões do MESMO schema.
+ *
+ * Lógica pura (sem I/O) — fácil de testar. Mudanças permitidas dentro de uma
+ * versão: adicionar campo opcional. Tudo o mais é quebra-contrato e exige vN+1.
+ */
+final class ContractCompatibility
+{
+    /**
+     * @param  array<string, mixed>  $baseline  schema commitado
+     * @param  array<string, mixed>  $current  schema atual
+     * @return list<string> mudanças que quebram o contrato (vazio = compatível)
+     */
+    public function breakingChanges(array $baseline, array $current): array
+    {
+        $baseFields = (array) ($baseline['payload'] ?? []);
+        $currentFields = (array) ($current['payload'] ?? []);
+        $changes = [];
+
+        foreach ($baseFields as $name => $spec) {
+            if (! isset($currentFields[$name])) {
+                $changes[] = "campo removido: {$name}";
+
+                continue;
+            }
+
+            $before = (string) (((array) $spec)['type'] ?? '');
+            $after = (string) (((array) $currentFields[$name])['type'] ?? '');
+
+            if ($before !== $after) {
+                $changes[] = "tipo alterado em {$name}: {$before} -> {$after}";
+            }
+        }
+
+        $baseRequired = (array) ($baseline['required'] ?? []);
+        $currentRequired = (array) ($current['required'] ?? []);
+
+        foreach (array_diff($currentRequired, $baseRequired) as $name) {
+            $changes[] = "novo campo obrigatório: {$name}";
+        }
+
+        return $changes;
+    }
+}

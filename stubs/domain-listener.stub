@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ event_fqcn }};
+
+final class {{ class }}
+{
+    public function handle({{ event }} $event): void
+    {
+        // TODO: reagir ao evento. Roda DEPOIS do commit da transação.
+    }
+}

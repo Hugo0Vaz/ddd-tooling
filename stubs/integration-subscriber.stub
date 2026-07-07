@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ kernel_namespace }}\Integration\IntegrationMessage;
+use {{ kernel_namespace }}\Integration\IntegrationSubscriber;
+
+final class {{ class }} implements IntegrationSubscriber
+{
+    public static function subscribesTo(): string
+    {
+        return '{{ type }}';
+    }
+
+    public function handle(IntegrationMessage $message): void
+    {
+        // TODO: traduza $message->payload() para o domínio deste contexto e aja.
+        // Roda no máximo uma vez por mensagem (idempotente via inbox).
+    }
+}

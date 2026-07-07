@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ kernel_namespace }}\Infrastructure\Contracts;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Process;
+
+/**
+ * Verifica compatibilidade aditiva dos schemas contra o baseline commitado (HEAD).
+ *
+ * Falha (exit != 0) se um schema já versionado sofreu mudança quebra-contrato
+ * (campo removido, tipo alterado, novo obrigatório). Schemas novos passam.
+ */
+final class CheckContractsCommand extends Command
+{
+    protected $signature = 'contracts:check';
+
+    protected $description = 'Verifica compatibilidade aditiva dos schemas contra o baseline commitado';
+
+    public function handle(SchemaRepository $schemas, ContractCompatibility $compatibility): int
+    {
+        $breaking = [];
+
+        foreach ($schemas->all() as $file => $current) {
+            $baseline = $this->baseline($file);
+
+            if ($baseline === null) {
+                continue; // schema novo (sem baseline)
+            }
+
+            foreach ($compatibility->breakingChanges($baseline, $current) as $change) {
+                $breaking[] = "{$file}: {$change}";
+            }
+        }
+
+        if ($breaking !== []) {
+            foreach ($breaking as $change) {
+                $this->components->error($change);
+            }
+
+            $this->components->error('Mudança quebra-contrato detectada — use uma nova versão (vN+1) para alterações não-aditivas.');
+
+            return self::FAILURE;
+        }
+
+        $this->components->info('Contratos OK: nenhuma mudança quebra-contrato.');
+
+        return self::SUCCESS;
+    }
+
+    /**
+     * Lê a versão commitada (HEAD) do schema. Retorna null se ele não existe lá.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function baseline(string $file): ?array
+    {
+        $schemasPath = (string) (config('ddd-tooling.schemas_path') ?? base_path('contracts/schemas'));
+        $relative = rtrim(str_replace([base_path().DIRECTORY_SEPARATOR, DIRECTORY_SEPARATOR], ['', '/'], $schemasPath), '/');
+
+        $result = Process::path(base_path())->run("git show HEAD:{$relative}/{$file}");
+
+        if (! $result->successful()) {
+            return null;
+        }
+
+        $decoded = json_decode($result->output(), true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+}

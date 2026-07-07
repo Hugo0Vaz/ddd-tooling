@@ -1,0 +1,7 @@
+{
+    "type": "{{ type }}",
+    "version": {{ version }},
+    "payload": {
+    },
+    "required": []
+}

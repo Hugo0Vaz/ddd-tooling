@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ kernel_namespace }}\Domain\DomainEvent;
+
+final readonly class {{ class }} implements DomainEvent
+{
+    public function __construct(
+        // TODO: declare os dados do evento como propriedades readonly.
+        // Ex.: public string $aggregateId,
+    ) {}
+}

@@ -1,0 +1,26 @@
+# Contratos de integração
+
+Este diretório guarda os **schemas dos eventos de integração** — os contratos
+públicos e versionados entre bounded contexts. O schema é a **fonte da verdade**;
+a classe PHP de envelope/mensagem é só a ergonomia tipada no boundary.
+
+```
+contracts/
+└── schemas/
+    └── <type>.v<N>.json   # ex.: sales.order.placed.v1.json
+```
+
+## Regras
+
+- **Aditivo-only dentro de uma versão:** adicionar campo opcional em `vN` é livre;
+  remover ou renomear um campo publicado exige `v(N+1)`.
+- Um `type` é o nome canônico do contrato (ex.: `sales.order.placed`) e nunca muda.
+
+## Tooling
+
+Os comandos de validação e geração de DTO vêm do pacote `hugo0vaz/ddd-tooling`.
+
+- `php artisan contracts:check` — verifica compatibilidade aditiva dos schemas
+  contra o baseline commitado (use em CI).
+- `php artisan ddd:integration-dto <context> <type>` — gera um DTO tipado a
+  partir de um schema existente.
