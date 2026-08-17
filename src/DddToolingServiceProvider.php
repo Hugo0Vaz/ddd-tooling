@@ -18,7 +18,7 @@ use Illuminate\Support\ServiceProvider;
 /**
  * Provedor do pacote hugo0vaz/ddd-tooling.
  *
- - Registra os 7 comandos de geração de boilerplate DDD.
+ * - Registra os 8 comandos de geração de boilerplate DDD.
  * - Auto-wira o subsystem de contratos (SchemaRepository/Validator/CheckContracts)
  *   se as classes publicadas existirem na aplicação consumidora.
  * - Expõe três tags de publicação:

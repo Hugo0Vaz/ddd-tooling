@@ -8,7 +8,7 @@
     "authors": [
         {
             "name": "Hugo Vaz",
-            "email": "hugo@example.com"
+            "email": "hugomartinsvaz@gmail.com"
         }
     ],
     "require": {
@@ -32,6 +32,9 @@
         "psr-4": {
             "Hugo0Vaz\\DddTooling\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "extra": {
         "laravel": {

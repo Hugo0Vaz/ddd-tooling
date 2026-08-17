@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 /**
  * Gera o esqueleto idiomático de um Aggregate Root e seu Value Object de identidade.
  *
- * Segue a seção 8 do docs/ddd.md. Cria, dentro de `app/<Contexto>/Domain/<Agregado>/`:
+ * Cria, dentro de `app/<Contexto>/Domain/<Agregado>/`:
  *  - <Agregado>.php    — raiz do agregado (factory create(), reconstitute(),
  *                        acúmulo/liberação de eventos de domínio);
  *  - <Agregado>Id.php  — VO de identidade (generate() via UUID, fromString(), equals()).

@@ -13,8 +13,8 @@ use Illuminate\Support\Str;
  * Gera o esqueleto idiomático de um Value Object.
  *
  * O VO é imutável: construtor privado, factory estática `fromString()`,
- * `equals()` e validação de invariante no construtor (estilo da seção 8 do
- * docs/ddd.md). O conteúdo concreto fica a cargo de quem edita depois.
+ * `equals()` e validação de invariante no construtor. O conteúdo concreto
+ * fica a cargo de quem edita depois.
  *
  * Destino (resolvido por opções ou interativamente quando faltar):
  *  - SharedKernel:        app/SharedKernel/Domain/<Nome>.php

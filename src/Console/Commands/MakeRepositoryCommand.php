@@ -10,7 +10,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 
 /**
- * Gera o repositório de um agregado (seções 8.5, 8.7 e 8.8 do docs/ddd.md).
+ * Gera o repositório de um agregado.
  *
  * Sempre cria a interface (o contrato vive no domínio):
  *  - app/<Contexto>/Domain/Repositories/<Agregado>Repository.php

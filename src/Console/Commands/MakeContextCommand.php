@@ -10,11 +10,10 @@ use Illuminate\Support\Str;
 /**
  * Gera o scaffolding de um bounded context inteiro.
  *
- * Segue a estrutura "contexto na raiz" da seção 7.2 do docs/ddd.md: cria as
- * pastas convencionais das quatro camadas em `app/<Contexto>/` — sem gerar
- * artefatos (agregados, value objects, eventos, controllers etc.). Esses são
- * responsabilidade de geradores específicos (ex.: `ddd:aggregate`,
- * `ddd:value-object`, `ddd:event`, `ddd:repository`).
+ * Cria as pastas convencionais das quatro camadas em `app/<Contexto>/` — sem
+ * gerar artefatos (agregados, value objects, eventos, controllers etc.). Esses
+ * são responsabilidade de geradores específicos (ex.: `ddd:aggregate`,
+ * `ddd:value-object`, `ddd:domain-event`, `ddd:repository`).
  *
  * O SharedKernel não é tocado por este comando.
  */
