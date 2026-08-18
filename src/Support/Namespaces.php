@@ -52,7 +52,7 @@ final class Namespaces
     /**
      * Namespace do subsystem de contratos (sem backslash final).
      *
-     * Ex.: `App\Contracts\Infrastructure`.
+     * Ex.: `App\SharedKernel\Infrastructure\Contracts`.
      */
     public static function contracts(): string
     {

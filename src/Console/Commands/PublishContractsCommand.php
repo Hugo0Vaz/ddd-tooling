@@ -11,9 +11,10 @@ use Illuminate\Filesystem\Filesystem;
 /**
  * Publica o subsystem coeso de contratos na aplicação consumidora.
  *
- * Copia as classes de `contracts/` do pacote para `{kernel_path}/Infrastructure/Contracts/`,
- * substituindo `{{ kernel_namespace }}` pelo namespace configurado. Também cria
- * `contracts/README.md` e `contracts/schemas/.gitkeep`.
+ * Copia as classes de `contracts/` do pacote para o path configurado em
+ * `contracts_path`, substituindo `{{ contracts_namespace }}` pelo namespace
+ * configurado. Também cria `contracts/README.md` e
+ * `contracts/schemas/.gitkeep`.
  *
  * Ao contrário de `vendor:publish`, este comando resolve placeholders no
  * conteúdo — o `publishes()` padrão copia arquivos as-is.
@@ -34,7 +35,6 @@ final class PublishContractsCommand extends Command
 
     public function handle(Filesystem $files): int
     {
-        $kernelNs = Namespaces::kernel();
         $contractsNs = Namespaces::contracts();
         $contractsDir = Namespaces::contractsPath();
         $schemasPath = Namespaces::schemasPath();
@@ -60,7 +60,6 @@ final class PublishContractsCommand extends Command
             }
 
             $content = (string) $files->get("{$stubsSource}/{$stub}");
-            $content = str_replace('{{ kernel_namespace }}', $kernelNs, $content);
             $content = str_replace('{{ contracts_namespace }}', $contractsNs, $content);
             $files->put($path, $content);
             $this->components->task($path, fn () => true);

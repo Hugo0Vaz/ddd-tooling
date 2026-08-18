@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Hugo0Vaz\DddTooling\Tests\Console\Commands;
 
+use Hugo0Vaz\DddTooling\Support\Namespaces;
 use Hugo0Vaz\DddTooling\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -14,7 +15,7 @@ final class MakeIntegrationDtoCommandTest extends TestCase
         // Publicar o subsystem de contratos.
         $this->artisan('ddd:publish-contracts')->assertSuccessful();
 
-        Assert::assertFileExists(app_path('SharedKernel/Infrastructure/Contracts/SchemaRepository.php'));
+        Assert::assertFileExists(Namespaces::contractsPath().'/SchemaRepository.php');
 
         // Criar um schema de teste.
         $schema = json_encode([
@@ -29,11 +30,9 @@ final class MakeIntegrationDtoCommandTest extends TestCase
 
         file_put_contents(base_path('contracts/schemas/sales.order.placed.v1.json'), $schema);
 
-        // Verifica que a classe publicada existe no disco e a carrega.
-        $repoFile = app_path('SharedKernel/Infrastructure/Contracts/SchemaRepository.php');
-        Assert::assertFileExists($repoFile);
+        $repoFile = Namespaces::contractsPath().'/SchemaRepository.php';
         require_once $repoFile;
-        Assert::assertTrue(class_exists('App\\SharedKernel\\Infrastructure\\Contracts\\SchemaRepository'));
+        Assert::assertTrue(class_exists(Namespaces::contracts().'\\SchemaRepository'));
 
         // Verifica que o schema está no path esperado.
         $schemaFile = base_path('contracts/schemas/sales.order.placed.v1.json');
