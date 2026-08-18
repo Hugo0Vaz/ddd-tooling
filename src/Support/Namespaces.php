@@ -67,4 +67,3 @@ final class Namespaces
         return rtrim((string) (config('ddd-tooling.contracts_path') ?? self::kernelPath().'/Infrastructure/Contracts'), DIRECTORY_SEPARATOR);
     }
 }
-}
