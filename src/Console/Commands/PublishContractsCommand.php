@@ -35,7 +35,8 @@ final class PublishContractsCommand extends Command
     public function handle(Filesystem $files): int
     {
         $kernelNs = Namespaces::kernel();
-        $contractsDir = Namespaces::kernelPath().'/Infrastructure/Contracts';
+        $contractsNs = Namespaces::contracts();
+        $contractsDir = Namespaces::contractsPath();
         $schemasPath = Namespaces::schemasPath();
         $stubsSource = dirname(__DIR__, 3).'/contracts';
 
@@ -60,6 +61,7 @@ final class PublishContractsCommand extends Command
 
             $content = (string) $files->get("{$stubsSource}/{$stub}");
             $content = str_replace('{{ kernel_namespace }}', $kernelNs, $content);
+            $content = str_replace('{{ contracts_namespace }}', $contractsNs, $content);
             $files->put($path, $content);
             $this->components->task($path, fn () => true);
             $published++;
@@ -103,7 +105,7 @@ final class PublishContractsCommand extends Command
         // Registra contracts:check imediatamente (wireContractsSubsystem do
         // ServiceProvider roda no boot, antes deste comando — precisamos
         // registrar agora para já ficar disponível nesta sessão).
-        $checkContractsFqcn = Namespaces::kernel().'\\Infrastructure\\Contracts\\CheckContractsCommand';
+        $checkContractsFqcn = Namespaces::contracts().'\\CheckContractsCommand';
         if (class_exists($checkContractsFqcn)) {
             $this->getApplication()?->add(new $checkContractsFqcn);
         }

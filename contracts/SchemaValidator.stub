@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace {{ kernel_namespace }}\Infrastructure\Contracts;
+namespace {{ contracts_namespace }};
 
 /**
  * Valida um payload contra o schema de um contrato.

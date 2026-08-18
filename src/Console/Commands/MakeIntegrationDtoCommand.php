@@ -38,7 +38,7 @@ final class MakeIntegrationDtoCommand extends Command
             return self::FAILURE;
         }
 
-        $schemaRepositoryFqcn = Namespaces::kernel().'\\Infrastructure\\Contracts\\SchemaRepository';
+        $schemaRepositoryFqcn = Namespaces::contracts().'\\SchemaRepository';
 
         if (! interface_exists($schemaRepositoryFqcn) && ! class_exists($schemaRepositoryFqcn)) {
             $this->components->error("Classe {$schemaRepositoryFqcn} não encontrada. Publique o subsystem de contratos com: php artisan ddd:publish-contracts");

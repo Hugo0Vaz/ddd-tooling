@@ -27,6 +27,8 @@ Chaves de `config/ddd-tooling.php`:
 | `kernel_namespace` | `App\SharedKernel` | Namespace do SharedKernel da app (referenciado pelos stubs gerados) |
 | `kernel_path` | `app_path('SharedKernel')` | Path físico do SharedKernel |
 | `schemas_path` | `base_path('contracts/schemas')` | Diretório dos schemas JSON de contrato |
+| `contracts_namespace` | `{kernel_namespace}\Infrastructure\Contracts` | Namespace do subsystem de contratos |
+| `contracts_path` | `{kernel_path}/Infrastructure/Contracts` | Path físico do subsystem de contratos |
 
 ## Comandos de geração
 
@@ -51,14 +53,18 @@ php artisan ddd:publish-contracts
 ```
 
 Isso cria:
-- `{kernel_path}/Infrastructure/Contracts/SchemaRepository.php`
-- `{kernel_path}/Infrastructure/Contracts/SchemaValidator.php`
-- `{kernel_path}/Infrastructure/Contracts/ContractCompatibility.php`
-- `{kernel_path}/Infrastructure/Contracts/CheckContractsCommand.php`
 - `contracts/README.md`
 - `contracts/schemas/.gitkeep`
+- Quatro classes de contrato no diretório configurado (`contracts_path`):
 
-As classes são publicadas com o namespace configurado (`kernel_namespace`) e o comando `contracts:check` é registrado automaticamente.
+| Classe | Descrição |
+|--------|-----------|
+| `SchemaRepository` | Carrega schemas JSON de `contracts/schemas/` |
+| `SchemaValidator` | Valida payloads contra um schema |
+| `ContractCompatibility` | Detecta mudanças quebra-contrato entre versões |
+| `CheckContractsCommand` | Comando `contracts:check` para CI |
+
+As classes são publicadas com o namespace configurado (`contracts_namespace`) e o comando `contracts:check` é registrado automaticamente.
 
 ## Override de stubs
 

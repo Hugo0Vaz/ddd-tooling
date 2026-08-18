@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Hugo0Vaz\DddTooling\Tests\Console\Commands;
 
 use Hugo0Vaz\DddTooling\Tests\TestCase;
+use Hugo0Vaz\DddTooling\Support\Namespaces;
 use Illuminate\Console\Command;
 use PHPUnit\Framework\Assert;
 
@@ -15,18 +16,20 @@ final class PublishContractsCommandTest extends TestCase
         $this->artisan('ddd:publish-contracts')
             ->assertSuccessful();
 
-        $dir = app_path('SharedKernel/Infrastructure/Contracts');
+        $dir = Namespaces::contractsPath();
         Assert::assertFileExists("{$dir}/SchemaRepository.php");
         Assert::assertFileExists("{$dir}/SchemaValidator.php");
         Assert::assertFileExists("{$dir}/ContractCompatibility.php");
         Assert::assertFileExists("{$dir}/CheckContractsCommand.php");
 
+        $expectedNs = Namespaces::contracts();
         $repo = file_get_contents("{$dir}/SchemaRepository.php");
-        Assert::assertStringContainsString('namespace App\SharedKernel\Infrastructure\Contracts;', $repo);
+        Assert::assertStringContainsString("namespace {$expectedNs};", $repo);
+        Assert::assertStringNotContainsString('{{ contracts_namespace }}', $repo);
         Assert::assertStringNotContainsString('{{ kernel_namespace }}', $repo);
 
         $cmd = file_get_contents("{$dir}/CheckContractsCommand.php");
-        Assert::assertStringContainsString('namespace App\SharedKernel\Infrastructure\Contracts;', $cmd);
+        Assert::assertStringContainsString("namespace {$expectedNs};", $cmd);
         Assert::assertStringContainsString("config('ddd-tooling.schemas_path')", $cmd);
     }
 
@@ -49,7 +52,7 @@ final class PublishContractsCommandTest extends TestCase
         $this->artisan('ddd:publish-contracts')->assertSuccessful();
 
         // Altera o arquivo publicado.
-        $path = app_path('SharedKernel/Infrastructure/Contracts/SchemaRepository.php');
+        $path = Namespaces::contractsPath().'/SchemaRepository.php';
         file_put_contents($path, '// modificado');
 
         // Re-publica com --force.
@@ -64,7 +67,7 @@ final class PublishContractsCommandTest extends TestCase
     {
         $this->artisan('ddd:publish-contracts')->assertSuccessful();
 
-        $fqcn = 'App\\SharedKernel\\Infrastructure\\Contracts\\CheckContractsCommand';
+        $fqcn = Namespaces::contracts().'\\CheckContractsCommand';
         Assert::assertTrue(class_exists($fqcn));
 
         $command = new $fqcn;

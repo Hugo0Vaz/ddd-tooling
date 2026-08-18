@@ -3,16 +3,22 @@
 declare(strict_types=1);
 
 /**
- * Configuração do tooling DDD (hugo0vaz/ddd-tooling).
+ * Configuracao do tooling DDD (hugo0vaz/ddd-tooling).
  *
- * - `kernel_namespace`: namespace do SharedKernel da aplicação consumidora
+ * - `kernel_namespace`: namespace do SharedKernel da aplicacao consumidora
  *   (para onde os stubs apontam `use ...DomainEvent`, `RecordsDomainEvents`
  *   etc.). Default `App\SharedKernel`.
- * - `kernel_path`: path físico do SharedKernel (usado pela opção `--shared`
+ * - `kernel_path`: path fisico do SharedKernel (usado pela opcao `--shared`
  *   de `ddd:value-object`). Default `app_path('SharedKernel')`.
- * - `schemas_path`: diretório dos schemas JSON de contrato (consumido pelo
+ * - `schemas_path`: diretorio dos schemas JSON de contrato (consumido pelo
  *   `SchemaRepository` publicado pela tag `ddd-tooling-contracts`).
  *   Default `base_path('contracts/schemas')`.
+ * - `contracts_namespace`: namespace do subsystem de contratos
+ *   (SchemaRepository, SchemaValidator, etc.). Default
+ *   `{kernel_namespace}\Infrastructure\Contracts`.
+ * - `contracts_path`: path fisico do subsystem de contratos
+ *   (para onde `ddd:publish-contracts` copia os arquivos). Default
+ *   `{kernel_path}/Infrastructure/Contracts`.
  */
 return [
     'kernel_namespace' => 'App\\SharedKernel',
@@ -20,4 +26,8 @@ return [
     'kernel_path' => app_path('SharedKernel'),
 
     'schemas_path' => base_path('contracts/schemas'),
+
+    'contracts_namespace' => null,
+
+    'contracts_path' => null,
 ];

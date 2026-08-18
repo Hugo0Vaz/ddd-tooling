@@ -69,7 +69,7 @@ final class DddToolingServiceProvider extends ServiceProvider
      */
     private function wireContractsSubsystem(): void
     {
-        $contractsNs = Namespaces::kernel().'\\Infrastructure\\Contracts';
+        $contractsNs = Namespaces::contracts();
         $schemaRepoFqcn = $contractsNs.'\\SchemaRepository';
 
         if (! class_exists($schemaRepoFqcn)) {

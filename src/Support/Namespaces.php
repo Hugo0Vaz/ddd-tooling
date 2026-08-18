@@ -42,10 +42,29 @@ final class Namespaces
     }
 
     /**
-     * Path físico do diretório de schemas de contrato.
+     * Path fisico do diretorio de schemas de contrato.
      */
     public static function schemasPath(): string
     {
         return rtrim((string) (config('ddd-tooling.schemas_path') ?? base_path('contracts/schemas')), DIRECTORY_SEPARATOR);
     }
+
+    /**
+     * Namespace do subsystem de contratos (sem backslash final).
+     *
+     * Ex.: `App\Contracts\Infrastructure`.
+     */
+    public static function contracts(): string
+    {
+        return rtrim((string) (config('ddd-tooling.contracts_namespace') ?? self::kernel().'\\Infrastructure\\Contracts'), '\\');
+    }
+
+    /**
+     * Path fisico do subsystem de contratos (sem barra final).
+     */
+    public static function contractsPath(): string
+    {
+        return rtrim((string) (config('ddd-tooling.contracts_path') ?? self::kernelPath().'/Infrastructure/Contracts'), DIRECTORY_SEPARATOR);
+    }
+}
 }
